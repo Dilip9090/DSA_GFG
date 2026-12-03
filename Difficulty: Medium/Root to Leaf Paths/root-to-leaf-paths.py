@@ -7,25 +7,27 @@ class Node:
         self.right = None
 """
 
-from collections import deque
 class Solution:
-    def Paths(self, root):
+    def paths(self, root):
         # code here
         ans = []
-
-        def dfs(node, path):
-            if not node:
-                return
-
-            path.append(node.data)
-
-            if not node.left and not node.right:
-                ans.append(path[:])
-            else:
-                dfs(node.left, path)
-                dfs(node.right, path)
-
-            path.pop()
-
-        dfs(root, [])
+        if root is None:
+            return ans
+        temp = []    
+        self.findleft(root, temp, ans)
         return ans
+    
+    def findleft(self, node, temp, ans):
+        
+        if node is None:
+            return
+        temp.append(node.data)
+        
+        if node.left is None and node.right is None:
+            ans.append(temp.copy())
+        if node.left:
+            self.findleft(node.left, temp, ans)
+        if node.right:
+            self.findleft(node.right, temp, ans)
+        temp.pop()
+        
