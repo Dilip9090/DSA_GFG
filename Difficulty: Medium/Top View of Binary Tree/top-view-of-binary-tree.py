@@ -9,28 +9,25 @@ class Node:
 class Solution:
     def topView(self, root):
         # code here
-        if not root:
-            return []
-
-        mp = {}
-        q = deque([(root, 0)])
-
-        while q:
-            node, hd = q.popleft()
-
-            if hd not in mp:
-                mp[hd] = node.data
-
-            if node.left:
-                q.append((node.left, hd - 1))
-
-            if node.right:
-                q.append((node.right, hd + 1))
-
         ans = []
-
-        for hd in sorted(mp):
-            ans.append(mp[hd])
-
-        return ans
         
+        if root is None:
+            return ans
+        
+        mpp = {}
+        q = deque([(root, 0)])
+        
+        while q:
+            node, x = q.popleft()
+            
+            if x not in mpp:
+                mpp[x] = node.data
+            
+            if node.left:
+                q.append((node.left, x-1))
+            if node.right:
+                q.append((node.right, x+1))
+        
+        for i in sorted(mpp):
+            ans.append(mpp[i])
+        return ans    
